@@ -8,7 +8,7 @@ const Footer = () => {
   return (
     <footer className="border-t border-white/10 mt-20 bg-surface/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Logo + short description */}
+      
         <div>
           <div className="flex items-center gap-2 mb-3">
             <RiCoinLine className="text-primary text-2xl" />
@@ -22,7 +22,7 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Quick links */}
+       
         <div>
           <h4 className="font-semibold mb-3 text-white">Quick Links</h4>
           <ul className="space-y-2 text-sm text-white/50">
@@ -33,7 +33,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Social icons */}
+   
         <div>
           <h4 className="font-semibold mb-3 text-white">Follow Us</h4>
           <div className="flex gap-4">

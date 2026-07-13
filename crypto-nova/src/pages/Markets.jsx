@@ -21,7 +21,7 @@ const Markets = () => {
   const debouncedSearch = useDebounce(search, 300);
   const { isInWatchlist, addToWatchlist, removeFromWatchlist } = useWatchlist();
 
-  // Fetch a page of coins whenever the page number changes
+
   useEffect(() => {
     const fetchCoins = async () => {
       setLoading(true);
@@ -40,7 +40,7 @@ const Markets = () => {
     fetchCoins();
   }, [page]);
 
-  // Add or remove a coin from the watchlist
+
   const handleToggleWatchlist = (coin) => {
     if (isInWatchlist(coin.id)) {
       removeFromWatchlist(coin.id);
@@ -55,25 +55,25 @@ const Markets = () => {
     }
   };
 
-  // Handle clicking a sortable column header
+
   const handleSort = (key) => {
     setSortConfig((prev) => {
       if (prev.key === key) {
-        // Clicking the same column again flips the direction
+       
         return { key, direction: prev.direction === "asc" ? "desc" : "asc" };
       }
       return { key, direction: "desc" };
     });
   };
 
-  // Filter by search text (matches name or symbol)
+
   const filteredCoins = coins.filter(
     (coin) =>
       coin.name.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
       coin.symbol.toLowerCase().includes(debouncedSearch.toLowerCase())
   );
 
-  // Sort the filtered list based on the current sortConfig
+
   const sortedCoins = [...filteredCoins].sort((a, b) => {
     const valueA = a[sortConfig.key] ?? 0;
     const valueB = b[sortConfig.key] ?? 0;
@@ -91,7 +91,7 @@ const Markets = () => {
           </p>
         </div>
 
-        {/* Search box that filters the current page of coins */}
+   
         <div className="flex items-center gap-2 bg-surface/80 border border-white/10 rounded-xl px-3 py-2 w-full sm:w-72">
           <FiSearch className="text-white/50" />
           <input

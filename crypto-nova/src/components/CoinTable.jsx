@@ -5,8 +5,7 @@ import PriceChange from "./PriceChange";
 import Sparkline from "./Sparkline";
 import EmptyState from "./EmptyState";
 
-// A reusable table for showing a list of coins with sorting + watchlist buttons.
-// `sortConfig` and `onSort` are passed in from the parent page (Markets.jsx)
+
 const CoinTable = ({ coins, sortConfig, onSort, isInWatchlist, onToggleWatchlist }) => {
   if (!coins || coins.length === 0) {
     return (
@@ -17,7 +16,7 @@ const CoinTable = ({ coins, sortConfig, onSort, isInWatchlist, onToggleWatchlist
     );
   }
 
-  // Renders the little up/down arrow next to a sortable column header
+
   const SortIcon = ({ column }) => {
     if (sortConfig.key !== column) return null;
     return sortConfig.direction === "asc" ? (
@@ -27,7 +26,7 @@ const CoinTable = ({ coins, sortConfig, onSort, isInWatchlist, onToggleWatchlist
     );
   };
 
-  // A clickable header cell that triggers sorting
+ 
   const SortableHeader = ({ column, label, align = "left" }) => (
     <th
       onClick={() => onSort(column)}

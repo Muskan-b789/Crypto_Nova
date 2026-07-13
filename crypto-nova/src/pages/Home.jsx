@@ -13,14 +13,13 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fetch everything the Home page needs when it first loads
+ 
   useEffect(() => {
     const fetchHomeData = async () => {
       setLoading(true);
       setError(null);
       try {
-        // We fetch top 50 coins sorted by market cap, then split them
-        // into "trending", "top gainers" and "top losers" ourselves.
+    
         const [marketData, global] = await Promise.all([
           getCoinsMarket({ page: 1, perPage: 50 }),
           getGlobalStats(),
@@ -38,10 +37,9 @@ const Home = () => {
     fetchHomeData();
   }, []);
 
-  // Top 4 coins by market cap = "trending" section on the home page
   const trending = coins.slice(0, 4);
 
-  // Sort a copy of the coins by 24h % change to find gainers/losers
+
   const sortedByChange = [...coins].sort(
     (a, b) => (b.price_change_percentage_24h ?? 0) - (a.price_change_percentage_24h ?? 0)
   );
@@ -50,7 +48,7 @@ const Home = () => {
 
   return (
     <div>
-      {/* ---------- Hero Section ---------- */}
+   
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-20 text-center">
         <div className="inline-flex items-center gap-2 glass-card px-4 py-1.5 mb-6 text-xs text-primaryLight">
           <FiTrendingUp /> Live prices updated in real time
@@ -79,13 +77,13 @@ const Home = () => {
 
         {!loading && !error && (
           <>
-            {/* ---------- Global Market Stats ---------- */}
+          
             <section className="mb-16">
               <h2 className="section-title">Global Market Stats</h2>
               <GlobalStats data={globalData} />
             </section>
 
-            {/* ---------- Trending Coins ---------- */}
+          
             <section className="mb-16">
               <h2 className="section-title">Trending Coins</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -95,7 +93,7 @@ const Home = () => {
               </div>
             </section>
 
-            {/* ---------- Top Gainers ---------- */}
+  
             <section className="mb-16">
               <h2 className="section-title">Top Gainers (24h)</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -105,7 +103,6 @@ const Home = () => {
               </div>
             </section>
 
-            {/* ---------- Top Losers ---------- */}
             <section className="mb-16">
               <h2 className="section-title">Top Losers (24h)</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -117,7 +114,7 @@ const Home = () => {
           </>
         )}
 
-        {/* ---------- CTA Section ---------- */}
+     
         <section className="glass-card text-center py-14 px-6">
           <h2 className="text-2xl sm:text-3xl font-bold mb-3">
             Never miss a market move again.

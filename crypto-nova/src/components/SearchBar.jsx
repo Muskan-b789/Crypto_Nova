@@ -4,7 +4,7 @@ import { FiSearch, FiX } from "react-icons/fi";
 import { searchCoins } from "../services/api";
 import useDebounce from "../hooks/useDebounce";
 
-// A search bar that shows live results in a dropdown as the user types.
+
 const SearchBar = () => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -12,7 +12,6 @@ const SearchBar = () => {
   const navigate = useNavigate();
   const wrapperRef = useRef(null);
 
-  // Wait 400ms after typing stops before searching (avoids spamming the API)
   const debouncedQuery = useDebounce(query, 400);
 
   useEffect(() => {
@@ -23,7 +22,7 @@ const SearchBar = () => {
       }
       try {
         const data = await searchCoins(debouncedQuery);
-        // Only keep the first 6 coin results for a clean dropdown
+   
         setResults(data.coins?.slice(0, 6) || []);
       } catch (error) {
         console.error("Search failed:", error);
@@ -33,7 +32,7 @@ const SearchBar = () => {
     fetchResults();
   }, [debouncedQuery]);
 
-  // Close the dropdown when clicking outside of it
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
@@ -73,7 +72,7 @@ const SearchBar = () => {
         )}
       </div>
 
-      {/* Dropdown with live search results */}
+
       {showDropdown && query && (
         <div className="absolute mt-2 w-full glass-card p-2 z-50 max-h-80 overflow-y-auto">
           {results.length === 0 ? (

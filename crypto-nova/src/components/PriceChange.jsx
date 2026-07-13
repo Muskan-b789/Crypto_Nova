@@ -1,7 +1,7 @@
 import { FiArrowUp, FiArrowDown } from "react-icons/fi";
 import { formatPercent } from "../utils/formatters";
 
-// Small reusable badge that shows a % change in green (up) or red (down)
+
 const PriceChange = ({ value }) => {
   if (value === null || value === undefined) {
     return <span className="text-white/40">N/A</span>;

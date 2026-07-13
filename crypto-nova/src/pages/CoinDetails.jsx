@@ -17,7 +17,7 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import useWatchlist from "../hooks/useWatchlist";
 
-// The chart time range options the user can switch between
+
 const RANGES = [
   { label: "7D", days: 7 },
   { label: "30D", days: 30 },
@@ -35,7 +35,7 @@ const CoinDetails = () => {
 
   const { isInWatchlist, addToWatchlist, removeFromWatchlist } = useWatchlist();
 
-  // Fetch the main coin details whenever the coinId in the URL changes
+
   useEffect(() => {
     const fetchCoin = async () => {
       setLoading(true);
@@ -53,13 +53,12 @@ const CoinDetails = () => {
     fetchCoin();
   }, [coinId]);
 
-  // Fetch chart data whenever the coin or selected time range changes
   useEffect(() => {
     const fetchChart = async () => {
       setChartLoading(true);
       try {
         const data = await getCoinMarketChart(coinId, selectedRange);
-        // CoinGecko returns [timestamp, price] pairs - convert to chart-friendly objects
+      
         const formatted = data.prices.map(([timestamp, price]) => ({
           date: new Date(timestamp).toLocaleDateString("en-US", {
             month: "short",
@@ -111,7 +110,7 @@ const CoinDetails = () => {
     }
   };
 
-  // Simple key/value stat card used in the "Stats" grid below
+ 
   const StatCard = ({ label, value }) => (
     <div className="glass-card p-4">
       <p className="text-white/40 text-xs uppercase mb-1">{label}</p>
@@ -121,7 +120,7 @@ const CoinDetails = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      {/* ---------- Header ---------- */}
+    
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-4">
           <img src={coin.image?.large} alt={coin.name} className="w-14 h-14 rounded-full" />
@@ -143,7 +142,7 @@ const CoinDetails = () => {
         </button>
       </div>
 
-      {/* ---------- Price ---------- */}
+
       <div className="glass-card p-6 mb-8 flex flex-wrap items-center gap-4 justify-between">
         <div>
           <p className="text-3xl font-extrabold">{formatPrice(marketData?.current_price?.usd)}</p>
@@ -151,7 +150,7 @@ const CoinDetails = () => {
         </div>
       </div>
 
-      {/* ---------- Price Chart ---------- */}
+    
       <div className="glass-card p-6 mb-10">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-semibold text-lg">Price Chart</h2>
@@ -198,7 +197,7 @@ const CoinDetails = () => {
         )}
       </div>
 
-      {/* ---------- Key Stats ---------- */}
+     
       <h2 className="section-title">Market Stats</h2>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
         <StatCard label="Market Cap" value={formatCompact(marketData?.market_cap?.usd)} />
@@ -209,13 +208,13 @@ const CoinDetails = () => {
         <StatCard label="All-Time Low" value={formatPrice(marketData?.atl?.usd)} />
       </div>
 
-      {/* ---------- Description ---------- */}
+   
       {coin.description?.en && (
         <div className="mb-10">
           <h2 className="section-title">About {coin.name}</h2>
           <div
             className="glass-card p-6 text-white/70 text-sm leading-relaxed [&_a]:text-primaryLight"
-            // CoinGecko descriptions come as safe HTML text from their own API
+           
             dangerouslySetInnerHTML={{
               __html: coin.description.en.split(". ").slice(0, 4).join(". ") + ".",
             }}
@@ -223,7 +222,7 @@ const CoinDetails = () => {
         </div>
       )}
 
-      {/* ---------- External Links ---------- */}
+     
       <div>
         <h2 className="section-title">Links</h2>
         <div className="flex flex-wrap gap-3">

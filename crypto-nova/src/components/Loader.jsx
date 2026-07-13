@@ -1,5 +1,4 @@
-// A simple animated "skeleton" loader shown while data is being fetched.
-// `rows` controls how many skeleton bars to show.
+
 const Loader = ({ rows = 5 }) => {
   return (
     <div className="w-full space-y-4 animate-pulse">

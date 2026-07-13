@@ -2,32 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---------- Global base styles ---------- */
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   @apply bg-background text-white font-sans;
-  /* Subtle purple radial glow in the background, like a nebula */
+ 
   background-image:
     radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.12), transparent 40%),
     radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.08), transparent 35%);
   background-attachment: fixed;
 }
 
-/* ---------- Reusable utility classes ---------- */
+
 @layer components {
-  /* Glassmorphism card used all over the site */
+
   .glass-card {
-    @apply bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl shadow-lg;
+   @apply bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl shadow-lg;
   }
 
   .glass-card:hover {
     @apply border-primary/40 shadow-glow transition-all duration-300;
   }
 
-  /* Purple gradient button */
+
   .btn-primary {
     @apply bg-gradient-to-r from-primary to-primaryDark text-white font-semibold px-5 py-2.5 rounded-xl
       hover:shadow-glow hover:scale-[1.03] active:scale-[0.98] transition-all duration-200;
@@ -43,7 +43,7 @@ body {
   }
 }
 
-/* ---------- Custom scrollbar ---------- */
+
 ::-webkit-scrollbar {
   width: 8px;
 }

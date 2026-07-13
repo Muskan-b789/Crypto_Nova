@@ -1,6 +1,6 @@
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
-// Simple Previous / Next pagination used on the Markets page
+
 const Pagination = ({ page, onPageChange, hasNextPage = true }) => {
   return (
     <div className="flex items-center justify-center gap-4 mt-8">

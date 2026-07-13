@@ -1,13 +1,12 @@
 import { LineChart, Line, ResponsiveContainer } from "recharts";
 
-// A tiny line chart (no axes/labels) showing a coin's 7 day price trend.
-// Used inside the Markets table.
+
 const Sparkline = ({ prices = [], isPositive = true }) => {
   if (!prices || prices.length === 0) {
     return <span className="text-white/30 text-xs">N/A</span>;
   }
 
-  // Recharts needs an array of objects, so we convert the raw price numbers
+
   const chartData = prices.map((price, index) => ({ index, price }));
 
   return (

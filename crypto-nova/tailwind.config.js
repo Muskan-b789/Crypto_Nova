@@ -4,15 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Custom "Crypto Nova" color palette
-        background: "#08050f", // near-black background
-        surface: "#120c1f", // card / panel background
+     
+        background: "#08050f",
+        surface: "#120c1f", 
         surfaceLight: "#1b1330",
-        primary: "#a855f7", // main purple accent
+        primary: "#a855f7",
         primaryDark: "#7e22ce",
         primaryLight: "#c084fc",
-        green: "#22c55e", // gains
-        red: "#f43f5e", // losses
+        green: "#22c55e", 
+        red: "#f43f5e", 
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

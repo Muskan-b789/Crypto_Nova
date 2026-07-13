@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { formatPrice } from "../utils/formatters";
 import PriceChange from "./PriceChange";
 
-// A small card showing one coin's image, name, price, and % change.
-// Used in the Home page grids (Trending / Top Gainers / Top Losers).
+
 const CoinCard = ({ coin }) => {
   return (
     <Link

@@ -7,7 +7,7 @@ import CoinDetails from "./pages/CoinDetails";
 import Watchlist from "./pages/Watchlist";
 import About from "./pages/About";
 
-// A tiny fallback page shown for any URL that doesn't match a route
+
 const NotFound = () => (
   <div className="max-w-3xl mx-auto px-6 py-24 text-center">
     <h1 className="text-5xl font-extrabold text-primary mb-4">404</h1>
@@ -18,8 +18,6 @@ const NotFound = () => (
   </div>
 );
 
-// The main App component - defines the overall page layout and routes.
-// Navbar and Footer are shared across every page; only the middle part changes.
 const App = () => {
   return (
     <div className="flex flex-col min-h-screen">
